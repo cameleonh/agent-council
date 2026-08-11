@@ -27,6 +27,13 @@ council:
       emoji: "💎"
       color: "GREEN"
 
+    # GLM (Z.AI) — alternative member for Gemini CLI users
+    # Requires: ZAI_API_KEY environment variable
+    # - name: glm
+    #   command: "node scripts/glm-cli.js"
+    #   emoji: "🧠"
+    #   color: "CYAN"
+
   # Chairman configuration (Claude will act as chairman)
   chairman:
     # role: auto|claude|codex|gemini|...

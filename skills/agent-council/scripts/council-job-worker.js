@@ -135,10 +135,21 @@ function main() {
 
   let child;
   try {
-    child = spawn(program, [...args, prompt], {
-      stdio: ['ignore', 'pipe', 'pipe'],
-      env: process.env,
-    });
+    if (process.platform === 'win32') {
+      // Windows: pass prompt via stdin to avoid cmd.exe argument-quoting issues
+      child = spawn(program, args, {
+        stdio: ['pipe', 'pipe', 'pipe'],
+        env: process.env,
+        shell: true,
+      });
+      child.stdin.write(prompt);
+      child.stdin.end();
+    } else {
+      child = spawn(program, [...args, prompt], {
+        stdio: ['ignore', 'pipe', 'pipe'],
+        env: process.env,
+      });
+    }
   } catch (error) {
     atomicWriteJson(statusPath, {
       member,
